@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация | PhotoStudio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <div class="logo">PhotoStudio</div>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="registration-section">
+    <div class="registration-card">
+        <h2>Создать аккаунт</h2>
+        <form id="registrationForm">
+            <input type="text" placeholder="Имя пользователя" id="username" required>
+            <input type="email" placeholder="Email" id="email" required>
+            <input type="password" placeholder="Пароль" id="password" required>
+            <input type="password" placeholder="Подтверждение пароля" id="confirmPassword" required>
+            <label class="checkbox">
+                <input type="checkbox" id="agreeTerms" required>
+                <span>Я согласен с условиями обработки данных</span>
+            </label>
+            <button type="submit" class="btn">Зарегистрироваться</button>
+        </form>
+        <p class="auth-link">
+            Уже есть аккаунт? <a href="login.html">Войти</a>
+        </p>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <img src="images/logo.png" alt="Logo">
+            <p>PhotoStudio</p>
+        </div>
+        <div class="footer-social">
+            <p>Мы в соцсетях:</p>
+            <div class="social-icons">
+                <a href="https://t.me/your_username" target="_blank" class="social-link telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>Telegram</span>
+                </a>
+                <a href="https://vk.ru/fotobudka_studio_blg" target="_blank" class="social-link vk">
+                    <i class="fab fa-vk"></i>
+                    <span>VK</span>
+                </a>
+            </div>
+        </div>
+        <div class="footer-info">
+            <p>📍 Благовещенск</p>
+            <p>✉️ info@photostudio.ru</p>
+            <p>📞 +7 (999) 123-45-67</p>
+        </div>
+        <div class="footer-copy">
+            © 2026 PhotoStudio. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<script>
+    function updateNavBar() {
+        const navLinks = document.getElementById('navLinks');
+        const isLoggedIn = localStorage.getItem('userFullName');
+        const userAvatar = localStorage.getItem('userAvatar');
+        if (isLoggedIn) {
+            navLinks.innerHTML = `
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+                <li class="user-menu">
+                    <div class="user-avatar-mini"><img src="${userAvatar || 'images/avatar-default.jpg'}" onerror="this.src='https://via.placeholder.com/40'"></div>
+                    <div class="user-dropdown">
+                        <span class="user-name">${isLoggedIn}</span>
+                        <div class="dropdown-content">
+                            <a href="account.html">👤 Личный кабинет</a>
+                            <a href="#" class="logout-from-menu">🚪 Выйти</a>
+                        </div>
+                    </div>
+                </li>
+            `;
+            document.querySelector('.logout-from-menu')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.clear();
+                window.location.href = 'index.html';
+            });
+        } else {
+            navLinks.innerHTML = `
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+                <li><a href="login.html" class="login-btn">Войти</a></li>
+            `;
+        }
+    }
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const agreeTerms = document.getElementById('agreeTerms').checked;
+        if (username.trim().length < 2) {
+            alert('Имя должно содержать минимум 2 символа');
+            return;
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert('Введите корректный email адрес');
+            return;
+        }
+        if (password.length < 6) {
+            alert('Пароль должен содержать минимум 6 символов');
+            return;
+        }
+        if (password !== confirmPassword) {
+            alert('Пароли не совпадают');
+            return;
+        }
+        if (!agreeTerms) {
+            alert('Подтвердите согласие с условиями обработки данных');
+            return;
+        }
+        localStorage.setItem('userFullName', username);
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userPassword', password);
+        alert('Регистрация успешна! Теперь вы можете войти.');
+        window.location.href = 'login.html';
+    });
+    updateNavBar();
+</script>
+
+</body>
+</html>

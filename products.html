@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Студии | PhotoStudio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <div class="logo">PhotoStudio</div>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html" class="active">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="products-hero">
+    <div class="products-hero-content">
+        <h1>Наши фотостудии</h1>
+        <p>Выберите идеальное пространство для вашей съёмки</p>
+    </div>
+</section>
+
+<section class="products-section">
+    <div class="products-container" id="productsContainer">
+        <div class="product-card studio-item">
+            <div class="product-gallery">
+                <img src="images/loft.jpg" alt="Loft Studio" class="product-main-img" onerror="this.src='https://via.placeholder.com/500x400?text=Loft+Studio'">
+            </div>
+            <div class="product-info">
+                <h2>Loft Studio</h2>
+                <div class="product-rating">★★★★★ 4.9 (128 отзывов)</div>
+                <p class="product-description">Светлая студия с панорамными окнами и естественным освещением. Идеально для fashion-съёмок, портретов и предметной фотографии.</p>
+                <div class="product-details">
+                    <div class="detail-item">🕐 3 часа минимально</div>
+                    <div class="detail-item">💰 1500 ₽ / час</div>
+                    <div class="detail-item">📍 ул. Ленина, 50 (центр)</div>
+                </div>
+                <div class="product-features">
+                    <span class="feature">Wi-Fi</span><span class="feature">Софиты</span><span class="feature">Фоны</span><span class="feature">Гримёрка</span>
+                </div>
+                <div class="booking-section">
+                    <label>Выберите дату и время:</label>
+                    <div class="booking-inputs">
+                        <input type="date" id="date-loft" class="date-input">
+                        <select id="time-loft" class="time-select">
+                            <option value="10:00-13:00">10:00-13:00</option>
+                            <option value="14:00-17:00">14:00-17:00</option>
+                            <option value="18:00-21:00">18:00-21:00</option>
+                        </select>
+                    </div>
+                    <button class="book-btn" onclick="bookStudio('Loft Studio', 'date-loft', 'time-loft', 1500)">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card studio-item">
+            <div class="product-gallery">
+                <img src="images/dark.jpg" alt="Dark Studio" class="product-main-img" onerror="this.src='https://via.placeholder.com/500x400?text=Dark+Studio'">
+            </div>
+            <div class="product-info">
+                <h2>Dark Studio</h2>
+                <div class="product-rating">★★★★★ 4.8 (95 отзывов)</div>
+                <p class="product-description">Атмосферная студия с возможностью полного затемнения. Профессиональное световое оборудование, идеально для ночных съёмок и видео.</p>
+                <div class="product-details">
+                    <div class="detail-item">🕐 2 часа минимально</div>
+                    <div class="detail-item">💰 2000 ₽ / час</div>
+                    <div class="detail-item">📍 ул. Театральная, 25</div>
+                </div>
+                <div class="product-features">
+                    <span class="feature">Wi-Fi</span><span class="feature">RGB свет</span><span class="feature">Дым-машина</span><span class="feature">Гримёрка</span>
+                </div>
+                <div class="booking-section">
+                    <label>Выберите дату и время:</label>
+                    <div class="booking-inputs">
+                        <input type="date" id="date-dark" class="date-input">
+                        <select id="time-dark" class="time-select">
+                            <option value="10:00-13:00">10:00-13:00</option>
+                            <option value="14:00-17:00">14:00-17:00</option>
+                            <option value="18:00-21:00">18:00-21:00</option>
+                        </select>
+                    </div>
+                    <button class="book-btn" onclick="bookStudio('Dark Studio', 'date-dark', 'time-dark', 2000)">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card studio-item">
+            <div class="product-gallery">
+                <img src="images/minimal.jpg" alt="Minimal Studio" class="product-main-img" onerror="this.src='https://via.placeholder.com/500x400?text=Minimal+Studio'">
+            </div>
+            <div class="product-info">
+                <h2>Minimal Studio</h2>
+                <div class="product-rating">★★★★★ 4.9 (67 отзывов)</div>
+                <p class="product-description">Минималистичный интерьер в светлых тонах. Отлично подходит для предметной съёмки, блогов и интервью.</p>
+                <div class="product-details">
+                    <div class="detail-item">🕐 2 часа минимально</div>
+                    <div class="detail-item">💰 1200 ₽ / час</div>
+                    <div class="detail-item">📍 ул. 50 лет Октября, 10 (ЖК Амур)</div>
+                </div>
+                <div class="product-features">
+                    <span class="feature">Wi-Fi</span><span class="feature">Штативы</span><span class="feature">Белый фон</span><span class="feature">Чай/Кофе</span>
+                </div>
+                <div class="booking-section">
+                    <label>Выберите дату и время:</label>
+                    <div class="booking-inputs">
+                        <input type="date" id="date-minimal" class="date-input">
+                        <select id="time-minimal" class="time-select">
+                            <option value="10:00-13:00">10:00-13:00</option>
+                            <option value="14:00-17:00">14:00-17:00</option>
+                            <option value="18:00-21:00">18:00-21:00</option>
+                        </select>
+                    </div>
+                    <button class="book-btn" onclick="bookStudio('Minimal Studio', 'date-minimal', 'time-minimal', 1200)">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card studio-item">
+            <div class="product-gallery">
+                <img src="images/studio-vintage.jpg" alt="Vintage Studio" class="product-main-img" onerror="this.src='https://via.placeholder.com/500x400?text=Vintage+Studio'">
+            </div>
+            <div class="product-info">
+                <h2>Vintage Studio</h2>
+                <div class="product-rating">★★★★★ 4.9 (87 отзывов)</div>
+                <p class="product-description">Студия в винтажном стиле с антикварной мебелью и атмосферой старого Голливуда.</p>
+                <div class="product-details">
+                    <div class="detail-item">🕐 2 часа</div>
+                    <div class="detail-item">💰 1800 ₽/час</div>
+                    <div class="detail-item">📍 ул. Амурская, 1 (старый центр)</div>
+                </div>
+                <div class="product-features">
+                    <span class="feature">Wi-Fi</span><span class="feature">Реквизит</span><span class="feature">Гримёрка</span>
+                </div>
+                <div class="booking-section">
+                    <label>Выберите дату и время:</label>
+                    <div class="booking-inputs">
+                        <input type="date" id="date-vintage" class="date-input">
+                        <select id="time-vintage" class="time-select">
+                            <option value="10:00-13:00">10:00-13:00</option>
+                            <option value="14:00-17:00">14:00-17:00</option>
+                            <option value="18:00-21:00">18:00-21:00</option>
+                        </select>
+                    </div>
+                    <button class="book-btn" onclick="bookStudio('Vintage Studio', 'date-vintage', 'time-vintage', 1800)">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card studio-item">
+            <div class="product-gallery">
+                <img src="images/studio-white.jpg" alt="White Infinity Studio" class="product-main-img" onerror="this.src='https://via.placeholder.com/500x400?text=White+Studio'">
+            </div>
+            <div class="product-info">
+                <h2>White Infinity Studio</h2>
+                <div class="product-rating">★★★★★ 4.9 (112 отзывов)</div>
+                <p class="product-description">Профессиональная белая инфранити-студия. Бесшовные стены и пол.</p>
+                <div class="product-details">
+                    <div class="detail-item">🕐 2 часа</div>
+                    <div class="detail-item">💰 2500 ₽/час</div>
+                    <div class="detail-item">📍 ул. Красноармейская, 80 (у ТЦ Острова)</div>
+                </div>
+                <div class="product-features">
+                    <span class="feature">Wi-Fi</span><span class="feature">Бесшовный фон</span><span class="feature">Студийный свет</span>
+                </div>
+                <div class="booking-section">
+                    <label>Выберите дату и время:</label>
+                    <div class="booking-inputs">
+                        <input type="date" id="date-white" class="date-input">
+                        <select id="time-white" class="time-select">
+                            <option value="10:00-13:00">10:00-13:00</option>
+                            <option value="14:00-17:00">14:00-17:00</option>
+                            <option value="18:00-21:00">18:00-21:00</option>
+                        </select>
+                    </div>
+                    <button class="book-btn" onclick="bookStudio('White Infinity Studio', 'date-white', 'time-white', 2500)">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card studio-item">
+            <div class="product-gallery">
+                <img src="images/studio-green.jpg" alt="Green Screen Studio" class="product-main-img" onerror="this.src='https://via.placeholder.com/500x400?text=Green+Screen'">
+            </div>
+            <div class="product-info">
+                <h2>Green Screen Studio</h2>
+                <div class="product-rating">★★★★★ 4.7 (64 отзыва)</div>
+                <p class="product-description">Профессиональная хромакей-студия с 3 зелёными стенами.</p>
+                <div class="product-details">
+                    <div class="detail-item">🕐 2 часа</div>
+                    <div class="detail-item">💰 2200 ₽/час</div>
+                    <div class="detail-item">📍 ул. Горького, 15 (р-н АмГУ)</div>
+                </div>
+                <div class="product-features">
+                    <span class="feature">Wi-Fi</span><span class="feature">Хромакей</span><span class="feature">Софтбоксы</span>
+                </div>
+                <div class="booking-section">
+                    <label>Выберите дату и время:</label>
+                    <div class="booking-inputs">
+                        <input type="date" id="date-green" class="date-input">
+                        <select id="time-green" class="time-select">
+                            <option value="10:00-13:00">10:00-13:00</option>
+                            <option value="14:00-17:00">14:00-17:00</option>
+                            <option value="18:00-21:00">18:00-21:00</option>
+                        </select>
+                    </div>
+                    <button class="book-btn" onclick="bookStudio('Green Screen Studio', 'date-green', 'time-green', 2200)">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card studio-item hidden-item">
+            <div class="product-gallery">
+                <img src="images/studio-home.jpg" alt="Home Studio" class="product-main-img" onerror="this.src='https://via.placeholder.com/500x400?text=Home+Studio'">
+            </div>
+            <div class="product-info">
+                <h2>Home Studio</h2>
+                <div class="product-rating">★★★★★ 4.8 (93 отзыва)</div>
+                <p class="product-description">Уютная домашняя студия. Интерьер в стиле современной квартиры.</p>
+                <div class="product-details">
+                    <div class="detail-item">🕐 2 часа</div>
+                    <div class="detail-item">💰 1300 ₽/час</div>
+                    <div class="detail-item">📍 ул. Лазо, 20 (тихий центр)</div>
+                </div>
+                <div class="product-features">
+                    <span class="feature">Wi-Fi</span><span class="feature">Кухня</span><span class="feature">Зона отдыха</span>
+                </div>
+                <div class="booking-section">
+                    <label>Выберите дату и время:</label>
+                    <div class="booking-inputs">
+                        <input type="date" id="date-home" class="date-input">
+                        <select id="time-home" class="time-select">
+                            <option value="10:00-13:00">10:00-13:00</option>
+                            <option value="14:00-17:00">14:00-17:00</option>
+                            <option value="18:00-21:00">18:00-21:00</option>
+                        </select>
+                    </div>
+                    <button class="book-btn" onclick="bookStudio('Home Studio', 'date-home', 'time-home', 1300)">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card studio-item hidden-item">
+            <div class="product-gallery">
+                <img src="images/studio-rooftop.jpg" alt="Rooftop Studio" class="product-main-img" onerror="this.src='https://via.placeholder.com/500x400?text=Rooftop+Studio'">
+            </div>
+            <div class="product-info">
+                <h2>Rooftop Studio</h2>
+                <div class="product-rating">★★★★★ 4.9 (156 отзывов)</div>
+                <p class="product-description">Уникальная студия на крыше с панорамным видом на город.</p>
+                <div class="product-details">
+                    <div class="detail-item">🕐 2 часа</div>
+                    <div class="detail-item">💰 3000 ₽/час</div>
+                    <div class="detail-item">📍 ул. Шимановского, 8 (вид на набережную)</div>
+                </div>
+                <div class="product-features">
+                    <span class="feature">Wi-Fi</span><span class="feature">Вид на город</span><span class="feature">Терраса</span>
+                </div>
+                <div class="booking-section">
+                    <label>Выберите дату и время:</label>
+                    <div class="booking-inputs">
+                        <input type="date" id="date-rooftop" class="date-input">
+                        <select id="time-rooftop" class="time-select">
+                            <option value="10:00-13:00">10:00-13:00</option>
+                            <option value="14:00-17:00">14:00-17:00</option>
+                            <option value="18:00-21:00">18:00-21:00</option>
+                        </select>
+                    </div>
+                    <button class="book-btn" onclick="bookStudio('Rooftop Studio', 'date-rooftop', 'time-rooftop', 3000)">Забронировать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="show-more-container">
+        <button id="showMoreBtn" class="btn show-more-btn">Показать ещё</button>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <img src="images/logo.png" alt="Logo">
+            <p>PhotoStudio</p>
+        </div>
+        <div class="footer-social">
+            <p>Мы в соцсетях:</p>
+            <div class="social-icons">
+                <a href="https://t.me/your_username" target="_blank" class="social-link telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>Telegram</span>
+                </a>
+                <a href="https://vk.ru/fotobudka_studio_blg" target="_blank" class="social-link vk">
+                    <i class="fab fa-vk"></i>
+                    <span>VK</span>
+                </a>
+            </div>
+        </div>
+        <div class="footer-info">
+            <p>📍 Благовещенск</p>
+            <p>✉️ info@photostudio.ru</p>
+            <p>📞 +7 (999) 123-45-67</p>
+        </div>
+        <div class="footer-copy">
+            © 2026 PhotoStudio. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<script>
+    function updateNavBar() {
+        const navLinks = document.getElementById('navLinks');
+        const isLoggedIn = localStorage.getItem('userFullName');
+        const userAvatar = localStorage.getItem('userAvatar');
+        
+        if (isLoggedIn) {
+            navLinks.innerHTML = `
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html" class="active">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+                <li class="user-menu">
+                    <div class="user-avatar-mini">
+                        <img src="${userAvatar || 'images/avatar-default.jpg'}" alt="Аватар" onerror="this.src='https://via.placeholder.com/40?text=User'">
+                    </div>
+                    <div class="user-dropdown">
+                        <span class="user-name">${isLoggedIn}</span>
+                        <div class="dropdown-content">
+                            <a href="account.html">👤 Личный кабинет</a>
+                            <a href="#" class="logout-from-menu">🚪 Выйти</a>
+                        </div>
+                    </div>
+                </li>
+            `;
+            const logoutFromMenu = document.querySelector('.logout-from-menu');
+            if (logoutFromMenu) {
+                logoutFromMenu.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.clear();
+                    window.location.href = 'index.html';
+                });
+            }
+        } else {
+            navLinks.innerHTML = `
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html" class="active">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+                <li><a href="login.html" class="login-btn">Войти</a></li>
+            `;
+        }
+    }
+
+    function bookStudio(studioName, dateId, timeId, pricePerHour) {
+        const dateInput = document.getElementById(dateId);
+        const timeSelect = document.getElementById(timeId);
+        const date = dateInput.value;
+        const time = timeSelect.value;
+        if (!date) {
+            alert('Пожалуйста, выберите дату');
+            return;
+        }
+        const isLoggedIn = localStorage.getItem('userFullName');
+        if (!isLoggedIn) {
+            if (confirm('Для бронирования нужно войти в аккаунт. Перейти на страницу входа?')) {
+                window.location.href = 'login.html';
+            }
+            return;
+        }
+        const booking = {
+            studio: studioName,
+            date: date,
+            time: time,
+            price: pricePerHour,
+            status: 'pending',
+            createdAt: new Date().toISOString()
+        };
+        let bookings = JSON.parse(localStorage.getItem('userBookings') || '[]');
+        bookings.push(booking);
+        localStorage.setItem('userBookings', JSON.stringify(bookings));
+        alert(`✅ Студия "${studioName}" успешно забронирована!\n\n📅 Дата: ${date}\n⏰ Время: ${time}\n💰 Стоимость: ${pricePerHour} ₽/час`);
+        dateInput.value = '';
+        timeSelect.selectedIndex = 0;
+    }
+
+    const showMoreBtn = document.getElementById('showMoreBtn');
+    if (showMoreBtn) {
+        showMoreBtn.addEventListener('click', () => {
+            const hiddenItems = document.querySelectorAll('.hidden-item');
+            hiddenItems.forEach(item => {
+                item.classList.remove('hidden-item');
+            });
+            showMoreBtn.style.display = 'none';
+        });
+    }
+
+    updateNavBar();
+</script>
+
+</body>
+</html>

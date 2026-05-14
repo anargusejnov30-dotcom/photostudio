@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход | PhotoStudio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <div class="logo">PhotoStudio</div>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="login-section">
+    <div class="login-card">
+        <h2>Вход в аккаунт</h2>
+        <form id="loginForm">
+            <input type="text" placeholder="Имя пользователя или Email" id="loginUsername" required>
+            <input type="password" placeholder="Пароль" id="loginPassword" required>
+            <button type="submit" class="btn">Войти</button>
+        </form>
+        <p class="auth-link">
+            Нет аккаунта? <a href="registration.html">Зарегистрироваться</a>
+        </p>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <img src="images/logo.png" alt="Logo">
+            <p>PhotoStudio</p>
+        </div>
+        <div class="footer-social">
+            <p>Мы в соцсетях:</p>
+            <div class="social-icons">
+                <a href="https://t.me/your_username" target="_blank" class="social-link telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>Telegram</span>
+                </a>
+                <a href="https://vk.ru/fotobudka_studio_blg" target="_blank" class="social-link vk">
+                    <i class="fab fa-vk"></i>
+                    <span>VK</span>
+                </a>
+            </div>
+        </div>
+        <div class="footer-info">
+            <p>📍 Благовещенск</p>
+            <p>✉️ info@photostudio.ru</p>
+            <p>📞 +7 (999) 123-45-67</p>
+        </div>
+        <div class="footer-copy">
+            © 2026 PhotoStudio. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<script>
+    function updateNavBar() {
+        const navLinks = document.getElementById('navLinks');
+        const isLoggedIn = localStorage.getItem('userFullName');
+        const userAvatar = localStorage.getItem('userAvatar');
+        if (isLoggedIn) {
+            navLinks.innerHTML = `
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+                <li class="user-menu">
+                    <div class="user-avatar-mini"><img src="${userAvatar || 'images/avatar-default.jpg'}" onerror="this.src='https://via.placeholder.com/40'"></div>
+                    <div class="user-dropdown">
+                        <span class="user-name">${isLoggedIn}</span>
+                        <div class="dropdown-content">
+                            <a href="account.html">👤 Личный кабинет</a>
+                            <a href="#" class="logout-from-menu">🚪 Выйти</a>
+                        </div>
+                    </div>
+                </li>
+            `;
+            document.querySelector('.logout-from-menu')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.clear();
+                window.location.href = 'index.html';
+            });
+        } else {
+            navLinks.innerHTML = `
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+                <li><a href="login.html" class="login-btn">Войти</a></li>
+            `;
+        }
+    }
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const loginUsername = document.getElementById('loginUsername').value;
+        const savedUsername = localStorage.getItem('userFullName');
+        const savedEmail = localStorage.getItem('userEmail');
+        if (!savedUsername) {
+            alert('Пользователь не найден. Пожалуйста, зарегистрируйтесь.');
+            return;
+        }
+        if (loginUsername === savedUsername || loginUsername === savedEmail) {
+            alert(`Добро пожаловать, ${savedUsername}!`);
+            window.location.href = 'index.html';
+        } else {
+            alert('Неверное имя пользователя или email');
+        }
+    });
+    updateNavBar();
+</script>
+
+</body>
+</html>

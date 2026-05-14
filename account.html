@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет | PhotoStudio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <div class="logo">PhotoStudio</div>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="account-section">
+    <div class="account-container">
+        <div class="account-sidebar">
+            <div class="avatar-container">
+                <img src="images/avatar-default.jpg" alt="Аватар" id="avatar" class="avatar-img" onerror="this.src='https://via.placeholder.com/120?text=Avatar'">
+                <label for="avatarUpload" class="avatar-upload-btn">Загрузить фото</label>
+                <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+            </div>
+            <h3 id="userNameDisplay">Пользователь</h3>
+            <p class="user-role">Фотограф</p>
+            <button class="logout-btn" id="logoutBtn">Выйти из аккаунта</button>
+        </div>
+        <div class="account-main">
+            <h2>Мой профиль</h2>
+            <form id="profileForm" class="profile-form">
+                <div class="form-group">
+                    <label>ФИО</label>
+                    <input type="text" id="fullName" placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="Email">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="phone" placeholder="+7 (___) ___-__-__">
+                </div>
+                <button type="submit" class="btn save-btn">Сохранить изменения</button>
+            </form>
+            <hr class="divider">
+            <h2>Мои бронирования</h2>
+            <div class="bookings-list" id="bookingsList"></div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <img src="images/logo.png" alt="Logo">
+            <p>PhotoStudio</p>
+        </div>
+        <div class="footer-social">
+            <p>Мы в соцсетях:</p>
+            <div class="social-icons">
+                <a href="https://t.me/your_username" target="_blank" class="social-link telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>Telegram</span>
+                </a>
+                <a href="https://vk.ru/fotobudka_studio_blg" target="_blank" class="social-link vk">
+                    <i class="fab fa-vk"></i>
+                    <span>VK</span>
+                </a>
+            </div>
+        </div>
+        <div class="footer-info">
+            <p>📍 Благовещенск</p>
+            <p>✉️ info@photostudio.ru</p>
+            <p>📞 +7 (999) 123-45-67</p>
+        </div>
+        <div class="footer-copy">
+            © 2026 PhotoStudio. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<script>
+    function updateNavBar() {
+        const navLinks = document.getElementById('navLinks');
+        const isLoggedIn = localStorage.getItem('userFullName');
+        const userAvatar = localStorage.getItem('userAvatar');
+        if (isLoggedIn) {
+            navLinks.innerHTML = `
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+                <li class="user-menu">
+                    <div class="user-avatar-mini"><img src="${userAvatar || 'images/avatar-default.jpg'}" onerror="this.src='https://via.placeholder.com/40'"></div>
+                    <div class="user-dropdown">
+                        <span class="user-name">${isLoggedIn}</span>
+                        <div class="dropdown-content">
+                            <a href="account.html">👤 Личный кабинет</a>
+                            <a href="#" class="logout-from-menu">🚪 Выйти</a>
+                        </div>
+                    </div>
+                </li>
+            `;
+            document.querySelector('.logout-from-menu')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.clear();
+                window.location.href = 'index.html';
+            });
+        } else {
+            navLinks.innerHTML = `
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#reviews">Отзывы</a></li>
+                <li><a href="login.html" class="login-btn">Войти</a></li>
+            `;
+        }
+    }
+    function checkAuth() {
+        const isLoggedIn = localStorage.getItem('userFullName');
+        if (!isLoggedIn) window.location.href = 'login.html';
+    }
+    checkAuth();
+    const avatarUpload = document.getElementById('avatarUpload');
+    const avatar = document.getElementById('avatar');
+    if (avatarUpload) {
+        avatarUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    avatar.src = event.target.result;
+                    localStorage.setItem('userAvatar', event.target.result);
+                    updateNavBar();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+    const profileForm = document.getElementById('profileForm');
+    const fullName = document.getElementById('fullName');
+    const email = document.getElementById('email');
+    const phone = document.getElementById('phone');
+    const userNameDisplay = document.getElementById('userNameDisplay');
+    if (localStorage.getItem('userFullName')) {
+        fullName.value = localStorage.getItem('userFullName');
+        userNameDisplay.textContent = localStorage.getItem('userFullName');
+    }
+    if (localStorage.getItem('userEmail')) email.value = localStorage.getItem('userEmail');
+    if (localStorage.getItem('userPhone')) phone.value = localStorage.getItem('userPhone');
+    if (localStorage.getItem('userAvatar')) avatar.src = localStorage.getItem('userAvatar');
+    if (profileForm) {
+        profileForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            localStorage.setItem('userFullName', fullName.value);
+            localStorage.setItem('userEmail', email.value);
+            localStorage.setItem('userPhone', phone.value);
+            userNameDisplay.textContent = fullName.value;
+            updateNavBar();
+            alert('Данные профиля сохранены!');
+        });
+    }
+    function loadBookings() {
+        const bookingsList = document.getElementById('bookingsList');
+        const bookings = JSON.parse(localStorage.getItem('userBookings') || '[]');
+        if (bookings.length === 0) {
+            bookingsList.innerHTML = '<p style="color: #aaa; text-align: center;">У вас пока нет бронирований</p>';
+            return;
+        }
+        bookingsList.innerHTML = '';
+        bookings.forEach((booking, index) => {
+            const statusClass = booking.status === 'confirmed' ? 'confirmed' : 'pending';
+            const statusText = booking.status === 'confirmed' ? 'Подтверждено' : 'Ожидает';
+            const bookingCard = document.createElement('div');
+            bookingCard.className = 'booking-card';
+            bookingCard.innerHTML = `
+                <div class="booking-info">
+                    <h4>${booking.studio}</h4>
+                    <p>Дата: ${booking.date} | ${booking.time}</p>
+                    <p>Статус: <span class="status ${statusClass}">${statusText}</span></p>
+                </div>
+                <button class="cancel-btn" onclick="cancelBooking(${index})">Отменить</button>
+            `;
+            bookingsList.appendChild(bookingCard);
+        });
+    }
+    function cancelBooking(index) {
+        if (confirm('Отменить бронирование?')) {
+            let bookings = JSON.parse(localStorage.getItem('userBookings') || '[]');
+            bookings.splice(index, 1);
+            localStorage.setItem('userBookings', JSON.stringify(bookings));
+            loadBookings();
+            alert('Бронирование отменено');
+        }
+    }
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', function() {
+            if (confirm('Вы уверены, что хотите выйти?')) {
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        });
+    }
+    loadBookings();
+    updateNavBar();
+</script>
+
+</body>
+</html>

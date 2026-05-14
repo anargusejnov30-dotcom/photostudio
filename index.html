@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>PhotoStudio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <div class="logo">PhotoStudio</div>
+        <div class="burger" id="burger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Найди идеальную фотостудию</h1>
+        <p>Бронируй лучшие пространства для съёмки онлайн за несколько минут</p>
+        <a href="products.html" class="btn">Выбрать студию</a>
+    </div>
+</section>
+
+<section class="studios" id="studios">
+    <h2>Популярные студии</h2>
+    <div class="studio-cards">
+        <div class="card fade-up">
+            <div class="card-img">
+                <img src="images/loft.jpg" alt="Loft Studio">
+            </div>
+            <h3>Loft Studio</h3>
+            <p>Светлая студия с панорамными окнами</p>
+            <button class="details-btn" data-title="Loft Studio" data-img="images/loft.jpg" data-desc="Светлая студия с панорамными окнами. Идеально для fashion-съёмок, портретов и рекламы." data-price="1500" data-location="📍 ул. Ленина, 50 (центр)" data-time="3 часа">Подробнее</button>
+        </div>
+        <div class="card fade-up">
+            <div class="card-img">
+                <img src="images/dark.jpg" alt="Dark Studio">
+            </div>
+            <h3>Dark Studio</h3>
+            <p>Идеально для атмосферных съёмок</p>
+            <button class="details-btn" data-title="Dark Studio" data-img="images/dark.jpg" data-desc="Атмосферная студия с затемнением. Идеальна для ночных съёмок, видео и креативных проектов." data-price="2000" data-location="📍 ул. Театральная, 25" data-time="2 часа">Подробнее</button>
+        </div>
+        <div class="card fade-up">
+            <div class="card-img">
+                <img src="images/minimal.jpg" alt="Minimal Studio">
+            </div>
+            <h3>Minimal Studio</h3>
+            <p>Минималистичный интерьер</p>
+            <button class="details-btn" data-title="Minimal Studio" data-img="images/minimal.jpg" data-desc="Минималистичный интерьер. Отлично подходит для предметной съёмки и блогов." data-price="1200" data-location="📍 ул. 50 лет Октября, 10 (ЖК Амур)" data-time="2 часа">Подробнее</button>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="about-container fade-up">
+        <img src="images/about.jpg" alt="О нас">
+        <div class="about-text">
+            <h2>О нашем сервисе</h2>
+            <p class="about-description">
+                PhotoStudio — современная онлайн-платформа для бронирования фотостудий. 
+                Мы помогаем быстро найти идеальное пространство для съёмки.
+            </p>
+            <p class="about-description">
+                Наша цель — сделать процесс поиска и бронирования максимально простым, 
+                удобным и приятным.
+            </p>
+            <a href="products.html" class="btn">Выбрать студию</a>
+        </div>
+    </div>
+</section>
+
+<section class="reviews" id="reviews">
+    <div class="container">
+        <h2>Отзывы клиентов</h2>
+        
+        <div id="reviewFormContainer" style="display: none;">
+            <div class="review-form">
+                <h3>Оставить отзыв</h3>
+                <div class="rating-input">
+                    <span>Ваша оценка:</span>
+                    <div class="stars" id="starRating">
+                        <i class="far fa-star" data-value="1"></i>
+                        <i class="far fa-star" data-value="2"></i>
+                        <i class="far fa-star" data-value="3"></i>
+                        <i class="far fa-star" data-value="4"></i>
+                        <i class="far fa-star" data-value="5"></i>
+                    </div>
+                </div>
+                <textarea id="reviewText" placeholder="Поделитесь впечатлениями о студиях..." rows="3"></textarea>
+                <button id="submitReviewBtn" class="btn">Опубликовать отзыв</button>
+            </div>
+        </div>
+        
+        <div class="review-cards" id="reviewsList"></div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <img src="images/logo.png" alt="Logo">
+            <p>PhotoStudio</p>
+        </div>
+        <div class="footer-social">
+            <p>Мы в соцсетях:</p>
+            <div class="social-icons">
+                <a href="https://t.me/your_username" target="_blank" class="social-link telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>Telegram</span>
+                </a>
+                <a href="https://vk.ru/fotobudka_studio_blg" target="_blank" class="social-link vk">
+                    <i class="fab fa-vk"></i>
+                    <span>VK</span>
+                </a>
+            </div>
+        </div>
+        <div class="footer-info">
+            <p>📍 Благовещенск</p>
+            <p>✉️ info@photostudio.ru</p>
+            <p>📞 +7 (999) 123-45-67</p>
+        </div>
+        <div class="footer-copy">
+            © 2026 PhotoStudio. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<div id="studioModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <img id="modalImg" src="" alt="">
+        <p id="modalDesc"></p>
+        <div class="modal-details">
+            <span id="modalTime"></span>
+            <span id="modalPrice"></span>
+            <span id="modalLocation"></span>
+        </div>
+        <button class="btn" id="modalBookBtn">Забронировать</button>
+    </div>
+</div>
+
+<script>
+    function updateNavBar() {
+        const navLinks = document.getElementById('navLinks');
+        const isLoggedIn = localStorage.getItem('userFullName');
+        const userAvatar = localStorage.getItem('userAvatar');
+        
+        if (isLoggedIn) {
+            navLinks.innerHTML = `
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li class="user-menu">
+                    <div class="user-avatar-mini">
+                        <img src="${userAvatar || 'images/avatar-default.jpg'}" alt="Аватар" onerror="this.src='https://via.placeholder.com/40?text=User'">
+                    </div>
+                    <div class="user-dropdown">
+                        <span class="user-name">${isLoggedIn}</span>
+                        <div class="dropdown-content">
+                            <a href="account.html">👤 Личный кабинет</a>
+                            <a href="#" class="logout-from-menu">🚪 Выйти</a>
+                        </div>
+                    </div>
+                </li>
+            `;
+            const logoutFromMenu = document.querySelector('.logout-from-menu');
+            if (logoutFromMenu) {
+                logoutFromMenu.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.clear();
+                    window.location.href = 'index.html';
+                });
+            }
+        } else {
+            navLinks.innerHTML = `
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Студии</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="login.html" class="login-btn">Войти</a></li>
+            `;
+        }
+    }
+
+    const burger = document.getElementById('burger');
+    const nav = document.querySelector('nav');
+    if (burger) {
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            burger.classList.toggle('active');
+        });
+    }
+
+    function loadReviews() {
+        const reviews = JSON.parse(localStorage.getItem('siteReviews') || '[]');
+        const reviewsList = document.getElementById('reviewsList');
+        if (reviews.length === 0) {
+            reviewsList.innerHTML = '<p style="color: #aaa; text-align: center; width: 100%;">Пока нет отзывов. Будьте первым!</p>';
+            return;
+        }
+        reviewsList.innerHTML = '';
+        reviews.slice().reverse().forEach(review => {
+            const reviewCard = document.createElement('div');
+            reviewCard.className = 'review-card fade-up';
+            let starsHtml = '';
+            for (let i = 1; i <= 5; i++) {
+                starsHtml += i <= review.rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+            }
+            reviewCard.innerHTML = `
+                <div class="review-header">
+                    <div class="reviewer-avatar">
+                        <img src="${review.avatar || 'images/avatar-default.jpg'}" alt="Аватар" onerror="this.src='https://via.placeholder.com/50?text=User'">
+                    </div>
+                    <div class="reviewer-info">
+                        <strong>${review.author}</strong>
+                        <div class="review-stars">${starsHtml}</div>
+                        <span class="review-date">${review.date}</span>
+                    </div>
+                </div>
+                <p class="review-text">${review.text}</p>
+            `;
+            reviewsList.appendChild(reviewCard);
+        });
+        observeFadeElements();
+    }
+
+    function addReview(author, rating, text, avatar) {
+        const reviews = JSON.parse(localStorage.getItem('siteReviews') || '[]');
+        const newReview = {
+            id: Date.now(),
+            author: author,
+            rating: rating,
+            text: text,
+            date: new Date().toLocaleDateString('ru-RU'),
+            avatar: avatar
+        };
+        reviews.push(newReview);
+        localStorage.setItem('siteReviews', JSON.stringify(reviews));
+        loadReviews();
+    }
+
+    function toggleReviewForm() {
+        const isLoggedIn = localStorage.getItem('userFullName');
+        const formContainer = document.getElementById('reviewFormContainer');
+        if (isLoggedIn) formContainer.style.display = 'block';
+        else formContainer.style.display = 'none';
+    }
+
+    let selectedRating = 0;
+    function initStarRating() {
+        const stars = document.querySelectorAll('#starRating i');
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.getAttribute('data-value'));
+                updateStarsDisplay(selectedRating);
+            });
+            star.addEventListener('mouseenter', function() {
+                const val = parseInt(this.getAttribute('data-value'));
+                highlightStars(val);
+            });
+            star.addEventListener('mouseleave', function() {
+                highlightStars(selectedRating);
+            });
+        });
+    }
+    function updateStarsDisplay(rating) {
+        const stars = document.querySelectorAll('#starRating i');
+        stars.forEach((star, idx) => {
+            if (idx < rating) star.className = 'fas fa-star';
+            else star.className = 'far fa-star';
+        });
+    }
+    function highlightStars(rating) {
+        const stars = document.querySelectorAll('#starRating i');
+        stars.forEach((star, idx) => {
+            if (idx < rating) star.className = 'fas fa-star';
+            else star.className = 'far fa-star';
+        });
+    }
+    function setupReviewSubmit() {
+        const submitBtn = document.getElementById('submitReviewBtn');
+        const reviewText = document.getElementById('reviewText');
+        if (!submitBtn) return;
+        submitBtn.addEventListener('click', function() {
+            const isLoggedIn = localStorage.getItem('userFullName');
+            if (!isLoggedIn) {
+                alert('Чтобы оставить отзыв, войдите в аккаунт.');
+                window.location.href = 'login.html';
+                return;
+            }
+            const text = reviewText.value.trim();
+            if (text === '') { alert('Напишите текст отзыва'); return; }
+            if (selectedRating === 0) { alert('Поставьте оценку'); return; }
+            const author = localStorage.getItem('userFullName');
+            const avatar = localStorage.getItem('userAvatar') || 'images/avatar-default.jpg';
+            addReview(author, selectedRating, text, avatar);
+            reviewText.value = '';
+            selectedRating = 0;
+            updateStarsDisplay(0);
+            alert('Спасибо за отзыв!');
+        });
+    }
+
+    const modal = document.getElementById('studioModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalImg = document.getElementById('modalImg');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalTime = document.getElementById('modalTime');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalLocation = document.getElementById('modalLocation');
+    const modalBookBtn = document.getElementById('modalBookBtn');
+    const closeModal = document.querySelector('.close-modal');
+
+    let currentStudio = {};
+
+    document.querySelectorAll('.details-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            currentStudio = {
+                title: btn.getAttribute('data-title'),
+                img: btn.getAttribute('data-img'),
+                desc: btn.getAttribute('data-desc'),
+                price: btn.getAttribute('data-price'),
+                location: btn.getAttribute('data-location'),
+                time: btn.getAttribute('data-time')
+            };
+            modalTitle.innerText = currentStudio.title;
+            modalImg.src = currentStudio.img;
+            modalDesc.innerText = currentStudio.desc;
+            modalTime.innerHTML = `🕐 ${currentStudio.time} минимально`;
+            modalPrice.innerHTML = `💰 ${currentStudio.price} ₽/час`;
+            modalLocation.innerHTML = `${currentStudio.location}`;
+            modal.style.display = 'flex';
+        });
+    });
+
+    if (modalBookBtn) {
+        modalBookBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+            window.location.href = 'products.html';
+        });
+    }
+
+    if (closeModal) {
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+    }
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) modal.style.display = 'none';
+    });
+
+    function observeFadeElements() {
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.2 });
+        fadeElements.forEach(el => observer.observe(el));
+    }
+
+    updateNavBar();
+    loadReviews();
+    toggleReviewForm();
+    initStarRating();
+    setupReviewSubmit();
+    observeFadeElements();
+</script>
+
+</body>
+</html>
